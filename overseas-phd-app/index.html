@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球学位通 — PhD/硕士项目库</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="phone-wrapper">
+<div class="phone-frame">
+  <div class="notch"></div>
+
+  <!-- 状态栏 -->
+  <div class="status-bar">
+    <span class="time" id="status-time">20:21</span>
+    <div class="icons">
+      <span>📶</span>
+      <span>📡</span>
+      <div class="battery"><div class="battery-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <div class="nav-bar" id="main-nav">
+    <div class="title" id="nav-title">院校库</div>
+  </div>
+
+  <!-- 内容区 -->
+  <div class="content">
+
+    <!-- ========== 首页（产品介绍） ========== -->
+    <div class="page tab-page active" id="page-list">
+      <!-- Hero区 -->
+      <div class="home-hero">
+        <div class="home-hero-tag">🌍 全球PhD/硕士升学平台</div>
+        <div class="home-hero-title">全球学位通</div>
+        <div class="home-hero-sub">聚合全球PhD博士与硕士项目，中文呈现，智能匹配你的背景</div>
+        <div class="home-hero-btns">
+          <button class="home-btn primary" onclick="switchTab('match')">🚀 开始智能匹配</button>
+          <button class="home-btn secondary" onclick="switchTab('projects')">📌 浏览项目库</button>
+        </div>
+      </div>
+
+      <!-- 数据统计 -->
+      <div class="home-stats">
+        <div class="home-stat">
+          <div class="home-stat-num" style="color:#3B5BDB;" id="home-stat-projects">282+</div>
+          <div class="home-stat-label">PhD/硕士项目</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" style="color:#0B7A5B;">53</div>
+          <div class="home-stat-label">研究领域</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" style="color:#E8590C;">2</div>
+          <div class="home-stat-label">学位层次</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" style="color:#6741D9;">15</div>
+          <div class="home-stat-label">学科大类</div>
+        </div>
+      </div>
+
+      <!-- 广告位 -->
+      <div class="home-ad-banner" onclick="switchTab('projects')">
+        <div class="home-ad-content">
+          <div class="home-ad-icon">🔥</div>
+          <div>
+            <div class="home-ad-title">PhD博士 + 硕士项目实时更新</div>
+            <div class="home-ad-sub">数据来自EURAXESS/PhDPortal/MastersPortal，覆盖全学科</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 功能卡片 -->
+      <div class="home-section-title">✨ 核心功能</div>
+      <div class="home-feature-grid">
+        <div class="home-feature-card" onclick="switchTab('match')">
+          <div class="home-feature-icon" style="background:#E7EFFF;">🎯</div>
+          <div class="home-feature-name">智能匹配</div>
+          <div class="home-feature-desc">填写GPA、语言成绩和科研背景，系统智能推荐冲刺/匹配/保底三档院校</div>
+        </div>
+        <div class="home-feature-card" onclick="switchTab('projects')">
+          <div class="home-feature-icon" style="background:#E6FCF5;">📌</div>
+          <div class="home-feature-name">项目库</div>
+          <div class="home-feature-desc">282+个真实在招PhD博士和硕士项目，覆盖全学科，含截止日期和资助信息</div>
+        </div>
+        <div class="home-feature-card" onclick="switchTab('projects')">
+          <div class="home-feature-icon" style="background:#FFF4E6;">💰</div>
+          <div class="home-feature-name">资助分类</div>
+          <div class="home-feature-desc">岗位制全薪/全额奖学金/竞争性奖学金等6种资助类型精准筛选</div>
+        </div>
+        <div class="home-feature-card" onclick="switchTab('projects')">
+          <div class="home-feature-icon" style="background:#F3D9FA;">🔄</div>
+          <div class="home-feature-name">实时爬取</div>
+          <div class="home-feature-desc">内置EURAXESS爬取器，每日自动抓取最新PhD职位，数据本地缓存</div>
+        </div>
+      </div>
+
+      <!-- 广告位2 -->
+      <div class="home-ad-banner small" style="background:linear-gradient(135deg,#FFF9DB,#FFF3BF); border-color:#FFE08C;">
+        <div class="home-ad-content">
+          <div class="home-ad-icon">💡</div>
+          <div>
+            <div class="home-ad-title" style="color:#B8810C;">跨学科申请？没问题</div>
+            <div class="home-ad-sub" style="color:#866B04;">覆盖53个研究领域，支持交叉方向筛选</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 使用流程 -->
+      <div class="home-section-title">📱 使用流程</div>
+      <div class="home-steps">
+        <div class="home-step">
+          <div class="home-step-num">1</div>
+          <div class="home-step-text">填写个人档案（GPA、语言成绩、科研背景）</div>
+        </div>
+        <div class="home-step">
+          <div class="home-step-num">2</div>
+          <div class="home-step-text">系统智能匹配，生成冲刺/匹配/保底三档推荐</div>
+        </div>
+        <div class="home-step">
+          <div class="home-step-num">3</div>
+          <div class="home-step-text">浏览PhD/硕士项目库，按领域和资助类型筛选</div>
+        </div>
+        <div class="home-step">
+          <div class="home-step-num">4</div>
+          <div class="home-step-text">点击项目查看详情，直达原文申请</div>
+        </div>
+      </div>
+
+      <!-- 底部CTA -->
+      <div class="home-cta" onclick="switchTab('match')">
+        <div class="home-cta-title">准备好了吗？</div>
+        <div class="home-cta-sub">立即开始你的海外读博之旅</div>
+        <button class="home-cta-btn">🚀 开始匹配</button>
+      </div>
+
+      <div style="text-align:center; padding:12px 0 20px; font-size:10px; color:#adb5bd;">
+        全球学位通 · 数据来源EURAXESS/PhDPortal/MastersPortal/QS<br>信息仅供参考，请以官网最新信息为准
+      </div>
+    </div>
+
+    <!-- ========== 项目库页面 ========== -->
+    <div class="page tab-page" id="page-projects">
+      <!-- 学位层次切换大按钮 -->
+      <div class="degree-toggle-bar">
+        <div class="degree-toggle-btn active" id="degree-btn-phd" data-value="phd" onclick="setDegreeMode('phd')">
+          <span class="degree-toggle-icon">🎓</span>
+          <span class="degree-toggle-label">博士 PhD</span>
+          <span class="degree-toggle-count" id="degree-count-phd">190</span>
+        </div>
+        <div class="degree-toggle-btn" id="degree-btn-master" data-value="master" onclick="setDegreeMode('master')">
+          <span class="degree-toggle-icon">📜</span>
+          <span class="degree-toggle-label">硕士</span>
+          <span class="degree-toggle-count" id="degree-count-master">92</span>
+        </div>
+      </div>
+
+      <!-- 自动刷新状态 -->
+      <div id="proj-refresh-status" style="font-size:10px; color:#adb5bd; margin-bottom:8px; text-align:right;"></div>
+
+      <!-- 资助类型筛选 -->
+      <div class="filter-section" id="proj-filter-type">
+        <div class="filter-label">资助类型</div>
+        <div class="filter-chips">
+          <span class="chip active" data-value="all">全部</span>
+          <span class="chip" data-value="job">💼 岗位制全薪</span>
+          <span class="chip" data-value="fellowship">🎓 全额奖学金</span>
+          <span class="chip" data-value="ta_ra">📚 TA/RA助研助教</span>
+          <span class="chip" data-value="compete">🏆 竞争性奖学金</span>
+          <span class="chip" data-value="tuition_waiver">💸 学费减免</span>
+          <span class="chip" data-value="self">💰 自费/无奖学金</span>
+        </div>
+      </div>
+
+      <!-- 领域筛选 -->
+      <div class="filter-section" id="proj-filter-field">
+        <div class="filter-label">研究领域</div>
+        <div class="filter-chips" id="proj-field-chips">
+          <span class="chip active" data-value="all">全部</span>
+        </div>
+      </div>
+
+      <!-- 紧急截止提示 -->
+      <div id="proj-urgent-notice"></div>
+
+      <!-- 项目统计 -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 2px;">
+        <span style="font-size:12px; color:#868E96;">共 <b id="proj-count" style="color:#0B7A5B;">0</b> 个项目</span>
+        <span style="font-size:11px; color:#adb5bd;">数据更新于2026年8月19日</span>
+      </div>
+
+      <!-- 项目列表 -->
+      <div id="project-list"></div>
+    </div>
+
+    <!-- ========== 智能匹配页面 ========== -->
+    <div class="page tab-page" id="page-match">
+      <!-- 表单区 -->
+      <div id="match-form-area">
+        <div class="detail-section" style="margin-bottom:12px; background:linear-gradient(135deg,#E7EFFF,#F3F7FF); border:none;">
+          <div style="font-size:15px; font-weight:700; color:#3B5BDB; margin-bottom:4px;">🤖 智能匹配引擎</div>
+          <div style="font-size:12px; color:#495057; line-height:1.5;">填写你的个人情况，系统将根据GPA、语言成绩、科研背景等，智能推荐冲刺/匹配/保底三档院校</div>
+        </div>
+
+        <!-- 学历 -->
+        <div class="form-group">
+          <div class="form-label">当前学历 <span class="required">*</span></div>
+          <select class="form-select" id="m-degree">
+            <option value="bachelor">本科在读/毕业</option>
+            <option value="master" selected>硕士在读/毕业</option>
+          </select>
+        </div>
+
+        <!-- GPA -->
+        <div class="form-group">
+          <div class="form-label">GPA（4.0制）<span class="required">*</span></div>
+          <input type="number" class="form-input" id="m-gpa" placeholder="如 3.6" step="0.01" min="0" max="4">
+          <div style="font-size:11px;color:#adb5bd;margin-top:4px;">如为百分制，请自行换算（85≈3.5, 90≈3.7, 95≈3.9）</div>
+        </div>
+
+        <!-- 专业背景 -->
+        <div class="form-group">
+          <div class="form-label">专业背景</div>
+          <input type="text" class="form-input" id="m-major" placeholder="如 计算机科学 / 电子工程 / 数学...">
+        </div>
+
+        <!-- 语言成绩 -->
+        <div class="form-group">
+          <div class="form-label">语言成绩类型 <span class="required">*</span></div>
+          <select class="form-select" id="m-lang-type">
+            <option value="toefl">TOEFL</option>
+            <option value="ielts">IELTS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="form-label"><span id="m-lang-score-label">TOEFL成绩</span> <span class="required">*</span></div>
+          <input type="number" class="form-input" id="m-lang-score" placeholder="如 105" step="1">
+        </div>
+
+        <!-- GRE -->
+        <div class="form-group">
+          <div class="form-label">GRE成绩（选填）</div>
+          <input type="number" class="form-input" id="m-gre" placeholder="如 325（未考可不填）" step="1" min="260" max="340">
+        </div>
+
+        <!-- 科研经历 -->
+        <div class="form-group">
+          <div class="form-label">科研经历 <span class="required">*</span></div>
+          <div class="radio-group">
+            <div class="radio-btn" onclick="selectRadio(this,'research',0)">较少</div>
+            <div class="radio-btn" onclick="selectRadio(this,'research',1)">基本经历</div>
+            <div class="radio-btn active" onclick="selectRadio(this,'research',2)">丰富经历</div>
+            <div class="radio-btn" onclick="selectRadio(this,'research',3)">有论文</div>
+            <div class="radio-btn" onclick="selectRadio(this,'research',4)">顶会论文</div>
+          </div>
+          <input type="hidden" name="research" value="2" checked>
+        </div>
+
+        <!-- 科研详情 -->
+        <div class="form-group">
+          <div class="form-label">科研经历简述（选填）</div>
+          <input type="text" class="form-input" id="m-research-detail" placeholder="如 参与2个国家级项目，1篇EI论文">
+        </div>
+
+        <!-- 研究方向 -->
+        <div class="form-group">
+          <div class="form-label">目标研究方向（选填）</div>
+          <select class="form-select" id="m-field">
+            <option value="">不限方向</option>
+            <optgroup label="计算机/信息">
+              <option>计算机科学</option>
+              <option>人工智能</option>
+              <option>机器学习</option>
+              <option>数据科学</option>
+              <option>软件工程</option>
+              <option>人机交互</option>
+              <option>机器人学</option>
+            </optgroup>
+            <optgroup label="电子/工程">
+              <option>电气工程</option>
+              <option>电子工程</option>
+              <option>机械工程</option>
+              <option>材料科学</option>
+              <option>化学工程</option>
+              <option>航空航天</option>
+              <option>生物医学工程</option>
+            </optgroup>
+            <optgroup label="基础科学">
+              <option>物理学</option>
+              <option>数学</option>
+              <option>统计学</option>
+              <option>化学</option>
+              <option>生物学</option>
+            </optgroup>
+            <optgroup label="社科/商科">
+              <option>经济学</option>
+              <option>金融学</option>
+              <option>心理学</option>
+              <option>社会学</option>
+              <option>教育学</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- 期望国家 -->
+        <div class="form-group">
+          <div class="form-label">期望国家/地区（可多选）</div>
+          <div class="filter-chips" id="m-countries" style="gap:6px;">
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="美国" style="margin:0;"> 美国
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="英国" style="margin:0;"> 英国
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="瑞士" style="margin:0;"> 瑞士
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="德国" style="margin:0;"> 德国
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="新加坡" style="margin:0;"> 新加坡
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="日本" style="margin:0;"> 日本
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="加拿大" style="margin:0;"> 加拿大
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid #dee2e6;font-size:12px;cursor:pointer;">
+              <input type="checkbox" value="澳大利亚" style="margin:0;"> 澳洲
+            </label>
+          </div>
+          <div style="font-size:11px;color:#adb5bd;margin-top:4px;">不选则默认全部国家</div>
+        </div>
+
+        <button class="match-btn" id="match-btn">🚀 开始智能匹配</button>
+        <div style="height:20px;"></div>
+      </div>
+
+      <!-- 结果区 -->
+      <div id="match-result-area" style="display:none;"></div>
+    </div>
+
+    <!-- ========== 个人中心页面 ========== -->
+    <div class="page tab-page" id="page-profile">
+      <div id="profile-content"></div>
+    </div>
+
+    <!-- ========== 院校详情页（覆盖层） ========== -->
+    <div class="page" id="page-detail" style="position:absolute;inset:0;background:#F5F6FA;z-index:100;display:none;flex-direction:column;">
+      <div class="status-bar">
+        <span class="time" id="status-time-detail">20:21</span>
+        <div class="icons">
+          <span>📶</span><span>📡</span>
+          <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="back-btn" id="detail-back">‹</div>
+        <div class="title" id="detail-title">学校详情</div>
+      </div>
+      <div class="content" id="detail-content" style="padding:12px;"></div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- 底部 tabBar -->
+  <div class="tab-bar">
+    <div class="tab-item active" id="tab-list">
+      <span class="tab-icon">🏠</span>
+      <span class="tab-label">首页</span>
+    </div>
+    <div class="tab-item" id="tab-projects">
+      <span class="tab-icon">📌</span>
+      <span class="tab-label">项目库</span>
+    </div>
+    <div class="tab-item" id="tab-match">
+      <span class="tab-icon">🎯</span>
+      <span class="tab-label">智能匹配</span>
+    </div>
+    <div class="tab-item" id="tab-profile">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">我的</span>
+    </div>
+  </div>
+
+  <!-- 加载遮罩 -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在智能分析匹配度...</div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast" id="toast"></div>
+
+</div><!-- /phone-frame -->
+</div><!-- /phone-wrapper -->
+
+<script src="js/data.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/data-manager.js"></script>
+<script src="js/app.js"></script>
+<script>
+// 单选按钮交互
+function selectRadio(el, name, value) {
+  el.parentElement.querySelectorAll('.radio-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const hidden = el.parentElement.querySelector('input[type="hidden"]');
+  if (hidden) hidden.value = value;
+}
+// 导航栏标题随tab切换
+const origSwitchTab = switchTab;
+switchTab = function(tab) {
+  origSwitchTab(tab);
+  const titles = { list: '全球学位通', projects: '项目库', match: '智能匹配', profile: '我的' };
+  $('#nav-title').textContent = titles[tab] || '院校库';
+  // 详情页隐藏
+  $('#page-detail').style.display = 'none';
+};
+// 重写navigateTo以显示详情页
+const origNavigateTo = navigateTo;
+navigateTo = function(page, param) {
+  if (page === 'detail') {
+    App.currentDetailId = param;
+    renderDetail(param);
+    const detailPage = $('#page-detail');
+    detailPage.style.display = 'flex';
+    detailPage.classList.add('slide-in');
+    detailPage.querySelector('.content').scrollTop = 0;
+    setTimeout(() => detailPage.classList.remove('slide-in'), 300);
+  }
+};
+const origNavigateBack = navigateBack;
+navigateBack = function() {
+  $('#page-detail').style.display = 'none';
+};
+</script>
+</body>
+</html>
